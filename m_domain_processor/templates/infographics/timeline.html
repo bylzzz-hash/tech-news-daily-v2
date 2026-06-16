@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #e2e8f0; margin: 0; padding: 40px; display: flex; justify-content: center; align-items: flex-start; }
+    .timeline-container { position: relative; }
+    .timeline-line { position: absolute; top: 32px; left: 0; right: 0; height: 4px; background: #bfdbfe; z-index: 0; }
+    .timeline-dot { position: relative; z-index: 10; width: 24px; height: 24px; border-radius: 50%; background: #3b82f6; border: 4px solid white; box-shadow: 0 0 0 4px #bfdbfe; margin: 0 auto 24px auto; }
+  </style>
+</head>
+<body>
+  <div id="capture-area" class="w-[1200px] min-h-[675px] h-fit bg-white relative overflow-hidden shadow-sm flex flex-col p-12">
+    <div class="mb-12 text-center border-b border-slate-100 pb-8 flex-shrink-0">
+      <h1 class="text-4xl font-bold text-slate-800 mb-4 tracking-tight leading-tight">{{ title }}</h1>
+      <p class="text-slate-500 text-xl max-w-3xl mx-auto leading-relaxed">{{ subtitle }}</p>
+    </div>
+    
+    <div class="timeline-container w-full flex-grow px-8 pt-8 pb-12">
+      <div class="timeline-line"></div>
+      <div class="flex justify-between relative z-10 gap-8">
+        {% for event in events %}
+        <div class="flex-1 text-center flex flex-col items-center">
+          <div class="timeline-dot"></div>
+          <span class="inline-block px-4 py-2 mb-4 bg-blue-50 text-blue-700 rounded-xl text-lg font-bold border border-blue-100">{{ event.time }}</span>
+          <h3 class="text-2xl font-bold text-slate-800 tracking-tight mb-3 leading-tight">{{ event.title }}</h3>
+          <p class="text-base text-slate-500 leading-relaxed max-w-[240px]">{{ event.description }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</body>
+</html>

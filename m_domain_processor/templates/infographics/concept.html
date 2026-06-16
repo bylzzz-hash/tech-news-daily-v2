@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #e2e8f0; margin: 0; padding: 40px; display: flex; justify-content: center; align-items: flex-start; }
+    .glass-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1); }
+  </style>
+</head>
+<body>
+  <div id="capture-area" class="w-[1200px] min-h-[675px] h-fit bg-[#0A0F1C] relative overflow-hidden flex flex-col">
+    <!-- 背景装饰 -->
+    <div class="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-blue-600 rounded-full mix-blend-screen filter blur-[120px] opacity-30 pointer-events-none"></div>
+    <div class="absolute bottom-[-20%] right-[-10%] w-[400px] h-[400px] bg-purple-600 rounded-full mix-blend-screen filter blur-[120px] opacity-30 pointer-events-none"></div>
+
+    <div class="relative z-10 p-12 flex-grow flex flex-col justify-start h-full">
+      <div class="text-center mb-10 flex-shrink-0">
+        <h1 class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300 mb-4 tracking-wide leading-tight">{{ title }}</h1>
+        <p class="text-slate-400 text-xl max-w-3xl mx-auto leading-relaxed">{{ subtitle }}</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-8 flex-grow content-start">
+        {% for concept in concepts %}
+        <div class="glass-card rounded-2xl p-8 flex flex-col">
+          <div class="flex items-center gap-4 mb-5">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold text-2xl shadow-[0_0_15px_rgba(59,130,246,0.5)] flex-shrink-0">
+              {{ loop.index }}
+            </div>
+            <h2 class="text-2xl font-bold text-slate-100 tracking-wide">{{ concept.name }}</h2>
+          </div>
+          <p class="text-slate-300 text-lg leading-relaxed mb-6 flex-grow">{{ concept.description }}</p>
+          {% if concept.tags %}
+          <div class="flex flex-wrap gap-2 mt-auto">
+            {% for tag in concept.tags %}
+            <span class="px-3 py-1.5 bg-blue-500/10 text-blue-300 text-sm font-medium rounded-md border border-blue-500/20">{{ tag }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</body>
+</html>

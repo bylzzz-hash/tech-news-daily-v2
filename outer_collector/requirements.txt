@@ -1,0 +1,10 @@
+requests
+feedparser
+beautifulsoup4
+playwright
+openai
+python-dotenv
+schedule
+fastapi
+uvicorn
+httpx

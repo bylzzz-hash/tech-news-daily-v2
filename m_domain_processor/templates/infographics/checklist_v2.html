@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px;
+      background:
+        radial-gradient(circle at top left, rgba(59, 130, 246, 0.14), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.14), transparent 26%),
+        #020617;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      display: flex;
+      justify-content: center;
+    }
+    #capture-area {
+      width: 1200px;
+      min-height: 675px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, #081120 0%, #0f172a 52%, #111827 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 28px;
+      padding: 38px 40px 34px;
+      box-shadow: 0 24px 70px rgba(2, 6, 23, 0.42);
+    }
+    #capture-area::before,
+    #capture-area::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(8px);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    #capture-area::before {
+      width: 260px;
+      height: 260px;
+      top: -110px;
+      right: -80px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.34), transparent 68%);
+    }
+    #capture-area::after {
+      width: 220px;
+      height: 220px;
+      left: -80px;
+      bottom: -90px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.26), transparent 70%);
+    }
+    .header {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.52);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #bfdbfe;
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #60a5fa, #34d399);
+      box-shadow: 0 0 16px rgba(96, 165, 250, 0.65);
+    }
+    h1 {
+      margin: 0;
+      font-size: 44px;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+    }
+    .subtitle {
+      margin: 14px auto 0;
+      max-width: 900px;
+      text-align: center;
+      color: #cbd5e1;
+      font-size: 22px;
+      line-height: 1.55;
+    }
+    .grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .panel {
+      position: relative;
+      min-height: 490px;
+      padding: 26px 24px 24px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.72));
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .panel::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      right: 0;
+      height: 6px;
+      border-radius: 24px 24px 0 0;
+    }
+    .pros::before { background: linear-gradient(90deg, #34d399, #22c55e); }
+    .cons::before { background: linear-gradient(90deg, #fb7185, #f97316); }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .panel h2 {
+      margin: 0;
+      font-size: 31px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .pros h2 { color: #bbf7d0; }
+    .cons h2 { color: #fecdd3; }
+    .badge {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .pros .badge {
+      color: #bbf7d0;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+    .cons .badge {
+      color: #fecdd3;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.3);
+    }
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+    li {
+      position: relative;
+      margin: 0;
+      padding: 16px 16px 16px 54px;
+      border-radius: 18px;
+      font-size: 23px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    li::before {
+      position: absolute;
+      left: 16px;
+      top: 15px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .pros li::before {
+      content: "✓";
+      color: #052e1d;
+      background: linear-gradient(135deg, #6ee7b7, #34d399);
+    }
+    .cons li::before {
+      content: "!";
+      color: #4c0519;
+      background: linear-gradient(135deg, #fda4af, #fb7185);
+    }
+  </style>
+</head>
+<body>
+  <div id="capture-area">
+    <div class="header">
+      <div class="eyebrow">Decision Brief</div>
+      <h1>{{ title }}</h1>
+      <p class="subtitle">{{ subtitle }}</p>
+    </div>
+    <div class="grid">
+      <div class="panel pros">
+        <div class="panel-head">
+          <h2>{{ pros_title | default("优势与机遇") }}</h2>
+          <span class="badge">Pros</span>
+        </div>
+        <ul>
+          {% for pro in pros %}
+          <li>{{ pro }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="panel cons">
+        <div class="panel-head">
+          <h2>{{ cons_title | default("挑战与风险") }}</h2>
+          <span class="badge">Risks</span>
+        </div>
+        <ul>
+          {% for con in cons %}
+          <li>{{ con }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+fastapi
+python-multipart
+uvicorn[standard]
+sqlalchemy
+pymysql
+cryptography
+openai
+python-dotenv
+httpx
+watchdog
+PyJWT
+jinja2
+playwright
+apscheduler

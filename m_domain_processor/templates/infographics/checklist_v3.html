@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px;
+      background:
+        linear-gradient(180deg, #eef4ff 0%, #f8fafc 100%);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      display: flex;
+      justify-content: center;
+    }
+    #capture-area {
+      width: 1200px;
+      min-height: 675px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top right, rgba(99, 102, 241, 0.12), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.1), transparent 26%),
+        #ffffff;
+      border-radius: 30px;
+      border: 1px solid #dbe4f0;
+      box-shadow: 0 28px 80px rgba(15, 23, 42, 0.1);
+    }
+    .header {
+      position: relative;
+      padding: 38px 42px 28px;
+      background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 52%, #f8fafc 100%);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: #4338ca;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4f46e5, #22c55e);
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 43px;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      color: #0f172a;
+    }
+    .subtitle {
+      margin: 0;
+      max-width: 900px;
+      font-size: 22px;
+      line-height: 1.55;
+      color: #475569;
+    }
+    .content {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      padding: 24px;
+    }
+    .col {
+      position: relative;
+      padding: 24px;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 500px;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.06);
+    }
+    .col::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 6px;
+    }
+    .col.pros {
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+      border: 1px solid #bbf7d0;
+    }
+    .col.pros::before { background: linear-gradient(90deg, #22c55e, #10b981); }
+    .col.cons {
+      background: linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);
+      border: 1px solid #fdba74;
+    }
+    .col.cons::before { background: linear-gradient(90deg, #f97316, #fb7185); }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .col h2 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.2;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+    .meta {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .pros .meta {
+      color: #047857;
+      background: #dcfce7;
+    }
+    .cons .meta {
+      color: #c2410c;
+      background: #ffedd5;
+    }
+    .list {
+      display: grid;
+      gap: 14px;
+    }
+    .item {
+      margin: 0;
+      padding: 15px 16px 15px 54px;
+      position: relative;
+      border-radius: 18px;
+      font-size: 23px;
+      line-height: 1.55;
+      color: #334155;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .item::before {
+      position: absolute;
+      left: 16px;
+      top: 15px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .pros .item::before {
+      content: "+";
+      color: #ffffff;
+      background: linear-gradient(135deg, #22c55e, #10b981);
+    }
+    .cons .item::before {
+      content: "−";
+      color: #ffffff;
+      background: linear-gradient(135deg, #f97316, #fb7185);
+    }
+  </style>
+</head>
+<body>
+  <div id="capture-area">
+    <div class="header">
+      <div class="eyebrow">Balanced View</div>
+      <h1>{{ title }}</h1>
+      <p class="subtitle">{{ subtitle }}</p>
+    </div>
+    <div class="content">
+      <div class="col pros">
+        <div class="section-head">
+          <h2>{{ pros_title | default("优势与机遇") }}</h2>
+          <span class="meta">Positive</span>
+        </div>
+        <div class="list">
+          {% for pro in pros %}
+          <p class="item">{{ pro }}</p>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="col cons">
+        <div class="section-head">
+          <h2>{{ cons_title | default("挑战与风险") }}</h2>
+          <span class="meta">Attention</span>
+        </div>
+        <div class="list">
+          {% for con in cons %}
+          <p class="item">{{ con }}</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

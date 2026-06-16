@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px;
+      background:
+        radial-gradient(circle at top left, rgba(59, 130, 246, 0.12), transparent 28%),
+        linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      display: flex;
+      justify-content: center;
+    }
+    #capture-area {
+      width: 1200px;
+      min-height: 675px;
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid #dbe5f0;
+      border-radius: 30px;
+      padding: 36px 40px;
+      box-shadow: 0 26px 80px rgba(15, 23, 42, 0.1);
+    }
+    #capture-area::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 140px;
+      background: linear-gradient(135deg, rgba(219, 234, 254, 0.72), rgba(238, 242, 255, 0));
+      pointer-events: none;
+    }
+    .header {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      text-align: center;
+      font-size: 44px;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      color: #0f172a;
+    }
+    .subtitle {
+      margin: 14px auto 0;
+      max-width: 860px;
+      text-align: center;
+      font-size: 22px;
+      line-height: 1.55;
+      color: #64748b;
+    }
+    .timeline {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 18px;
+      padding: 10px 0 0 118px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 42px;
+      top: 4px;
+      bottom: 4px;
+      width: 6px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #60a5fa 0%, #c4b5fd 100%);
+      box-shadow: 0 0 0 8px #eff6ff;
+    }
+    .event {
+      position: relative;
+      min-height: 122px;
+      padding: 20px 22px 18px 28px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      border: 1px solid #dbeafe;
+      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.08);
+    }
+    .event::before {
+      content: "";
+      position: absolute;
+      left: -86px;
+      top: 28px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      border: 4px solid #ffffff;
+      box-shadow: 0 0 0 5px #dbeafe;
+    }
+    .event::after {
+      content: "";
+      position: absolute;
+      left: -62px;
+      top: 35px;
+      width: 36px;
+      height: 2px;
+      background: #93c5fd;
+    }
+    .time {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .title {
+      font-size: 29px;
+      color: #0f172a;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+    }
+    .desc {
+      font-size: 20px;
+      color: #475569;
+      line-height: 1.58;
+    }
+  </style>
+</head>
+<body>
+  <div id="capture-area">
+    <div class="header">
+      <div class="eyebrow">Timeline</div>
+      <h1>{{ title }}</h1>
+      <p class="subtitle">{{ subtitle }}</p>
+    </div>
+    <div class="timeline">
+      {% for event in events %}
+      <div class="event">
+        <div class="time">{{ event.time }}</div>
+        <div class="title">{{ event.title }}</div>
+        <div class="desc">{{ event.description }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>

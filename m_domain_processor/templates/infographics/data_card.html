@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #e2e8f0; margin: 0; padding: 40px; display: flex; justify-content: center; align-items: flex-start; }
+    .data-bg { background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%); backdrop-filter: blur(10px); }
+  </style>
+</head>
+<body>
+  <div id="capture-area" class="w-[1200px] min-h-[675px] h-fit bg-gradient-to-br from-[#0B1120] via-[#111827] to-[#0F172A] relative overflow-hidden flex flex-col p-12">
+    <div class="text-center mb-12 flex-shrink-0">
+      <h1 class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 mb-4 tracking-wide leading-tight">{{ title }}</h1>
+      <p class="text-slate-400 text-xl max-w-3xl mx-auto leading-relaxed">{{ subtitle }}</p>
+    </div>
+
+    <div class="grid grid-cols-3 gap-8 flex-grow content-start">
+      {% for data in data_points %}
+      <div class="data-bg border border-white/10 rounded-2xl p-10 shadow-lg relative overflow-hidden flex flex-col justify-center min-h-[220px]">
+        <!-- Glow effect -->
+        <div class="absolute -top-10 -right-10 w-40 h-40 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <p class="text-slate-400 text-xl mb-3 font-medium tracking-wide">{{ data.label }}</p>
+        <div class="flex items-baseline gap-3 mb-4 relative z-10">
+          <h2 class="text-6xl font-black text-white tracking-tighter drop-shadow-md">{{ data.value }}</h2>
+          {% if data.trend == "up" %}
+          <span class="text-4xl text-emerald-400 font-black">↑</span>
+          {% elif data.trend == "down" %}
+          <span class="text-4xl text-rose-400 font-black">↓</span>
+          {% endif %}
+        </div>
+        <p class="text-slate-300 text-lg leading-relaxed relative z-10">{{ data.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>

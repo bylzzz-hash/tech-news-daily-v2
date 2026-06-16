@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px;
+      background:
+        radial-gradient(circle at top right, rgba(14, 165, 233, 0.15), transparent 26%),
+        radial-gradient(circle at bottom left, rgba(168, 85, 247, 0.14), transparent 24%),
+        #030712;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      display: flex;
+      justify-content: center;
+    }
+    #capture-area {
+      width: 1200px;
+      min-height: 675px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, #07101d 0%, #0b1220 48%, #111827 100%);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 30px;
+      color: #e2e8f0;
+      padding: 34px 32px 30px;
+      box-shadow: 0 26px 80px rgba(2, 6, 23, 0.42);
+    }
+    #capture-area::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(180deg, rgba(255,255,255,0.24), transparent 72%);
+      pointer-events: none;
+    }
+    .header {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(125, 211, 252, 0.2);
+      color: #7dd3fc;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: 44px;
+      text-align: center;
+      line-height: 1.18;
+      color: #f8fafc;
+      letter-spacing: -0.03em;
+    }
+    .subtitle {
+      margin: 14px auto 0;
+      max-width: 900px;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 22px;
+      line-height: 1.55;
+    }
+    .list {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 18px;
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(100, 116, 139, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+    .order {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.24), rgba(168, 85, 247, 0.28));
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      color: #f8fafc;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .content { min-width: 0; }
+    .name {
+      margin: 0 0 8px;
+      font-size: 29px;
+      color: #e0f2fe;
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+    }
+    .desc {
+      margin: 0 0 10px;
+      font-size: 20px;
+      line-height: 1.58;
+      color: #cbd5e1;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 14px;
+      line-height: 1.2;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      color: #cbd5e1;
+      background: rgba(30, 41, 59, 0.72);
+    }
+  </style>
+</head>
+<body>
+  <div id="capture-area">
+    <div class="header">
+      <div class="eyebrow">Framework</div>
+      <h1>{{ title }}</h1>
+      <p class="subtitle">{{ subtitle }}</p>
+    </div>
+    <div class="list">
+      {% for concept in concepts %}
+      <div class="item">
+        <div class="order">{{ loop.index }}</div>
+        <div class="content">
+          <p class="name">{{ concept.name }}</p>
+          <p class="desc">{{ concept.description }}</p>
+          {% if concept.tags %}
+          <div class="tags">
+            {% for tag in concept.tags %}
+            <span class="tag">{{ tag }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>

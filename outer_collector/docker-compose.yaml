@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  outer_collector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: outer_collector:latest
+    container_name: outer-collector-service
+    restart: always
+    ports:
+      - "5000:8002"
+    volumes:
+      # 挂载本地项目文件到容器内的 /app 目录
+      - ./:/app
+    environment:
+      # 修改推送数据的地址为指定的接口
+      - M_DOMAIN_API_URL=http://10.131.227.26:5001/api/upload_zip
+      - M_DOMAIN_MANUAL_API_URL=http://10.131.227.26:5001/api/upload_zip_manual

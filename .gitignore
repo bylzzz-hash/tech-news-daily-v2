@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Database
+*.db
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Logs
+*.log
+
+# Archives & temp
+archive_zip/
+input_zip/
+input_zip_manual/
+temp_extract/
+m_domain_processor/archive_zip/
+m_domain_processor/input_zip/
+m_domain_processor/input_zip_manual/
+m_domain_processor/temp_extract/
+
+# Generated images (static uploads)
+m_domain_processor/static/images/
+!m_domain_processor/static/images/.gitkeep
+
+# Test & mock files
+test_*.py
+mock_*.json
+*_payload*.json
+*_output*.json
+oa_payload_test.json
+
+# Docker build artifacts
+*.tar
+
+# Misc
+keyword_input.txt
+*.sh

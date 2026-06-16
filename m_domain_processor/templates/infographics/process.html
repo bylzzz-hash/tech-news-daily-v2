@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #e2e8f0; margin: 0; padding: 40px; display: flex; justify-content: center; align-items: flex-start; }
+    .process-arrow {
+      position: absolute;
+      right: -24px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-top: 15px solid transparent;
+      border-bottom: 15px solid transparent;
+      border-left: 24px solid #e2e8f0;
+      z-index: 10;
+    }
+    .process-card:last-child .process-arrow {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="capture-area" class="w-[1200px] min-h-[675px] h-fit bg-white relative overflow-hidden shadow-sm flex flex-col p-12">
+    <div class="text-center mb-12 border-b border-slate-100 pb-8 flex-shrink-0">
+      <h1 class="text-4xl font-bold text-slate-800 mb-4 tracking-tight leading-tight">{{ title }}</h1>
+      <p class="text-slate-500 text-xl max-w-3xl mx-auto leading-relaxed">{{ subtitle }}</p>
+    </div>
+
+    <div class="flex flex-wrap justify-center content-center gap-10 relative z-0 flex-grow pt-4 items-stretch">
+      {% for step in steps %}
+      <div class="process-card relative w-64 flex-shrink-0 bg-gradient-to-b from-white to-slate-50 rounded-2xl p-8 shadow-md border border-slate-100 text-center flex flex-col items-center">
+        <div class="process-arrow hidden md:block"></div>
+        <div class="w-20 h-20 flex-shrink-0 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-black text-3xl flex items-center justify-center shadow-md mb-6">
+          {{ loop.index }}
+        </div>
+        <h3 class="text-2xl font-bold text-slate-800 mb-4 tracking-tight leading-tight">{{ step.name }}</h3>
+        <p class="text-lg text-slate-500 leading-relaxed">{{ step.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  m_domain_processor:
+    image: m_domain_processor-m_domain_processor:latest
+    container_name: m-domain-service
+    ports:
+      - "8001:8001"
+    volumes:
+      - .:/app
+      - ../hot_keywords:/app/hot_keywords
+    restart: always
+    env_file:
+      - .env.local

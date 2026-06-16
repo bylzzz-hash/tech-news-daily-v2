@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px;
+      background:
+        radial-gradient(circle at top left, rgba(14, 165, 233, 0.08), transparent 28%),
+        linear-gradient(180deg, #f8fbff 0%, #f8fafc 100%);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      display: flex;
+      justify-content: center;
+    }
+    #capture-area {
+      width: 1200px;
+      min-height: 675px;
+      background: #ffffff;
+      border-radius: 30px;
+      border: 1px solid #dbe5f0;
+      padding: 34px 32px 30px;
+      box-shadow: 0 28px 80px rgba(15, 23, 42, 0.08);
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      text-align: center;
+      font-size: 44px;
+      color: #0f172a;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+    }
+    .subtitle {
+      margin: 14px auto 0;
+      max-width: 860px;
+      text-align: center;
+      font-size: 22px;
+      line-height: 1.55;
+      color: #64748b;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      border: 1px solid #dbeafe;
+      border-radius: 24px;
+      padding: 18px 18px 16px;
+      min-height: 184px;
+      box-shadow: 0 16px 34px rgba(37, 99, 235, 0.08);
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 5px;
+      background: linear-gradient(90deg, #3b82f6, #06b6d4);
+    }
+    .topline {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .label {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.4;
+      color: #334155;
+    }
+    .trend {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 18px;
+      line-height: 1;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .trend.up {
+      color: #047857;
+      background: #d1fae5;
+    }
+    .trend.down {
+      color: #be123c;
+      background: #ffe4e6;
+    }
+    .trend.flat {
+      color: #475569;
+      background: #e2e8f0;
+    }
+    .value {
+      margin: 0 0 10px;
+      font-size: 52px;
+      line-height: 1.04;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #0f172a;
+    }
+    .desc {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.56;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <div id="capture-area">
+    <div class="header">
+      <div class="eyebrow">Data Snapshot</div>
+      <h1>{{ title }}</h1>
+      <p class="subtitle">{{ subtitle }}</p>
+    </div>
+    <div class="grid">
+      {% for data in data_points %}
+      <div class="card">
+        <div class="topline">
+          <p class="label">{{ data.label }}</p>
+          {% if data.trend == "up" %}<span class="trend up">↑</span>{% endif %}
+          {% if data.trend == "down" %}<span class="trend down">↓</span>{% endif %}
+          {% if data.trend != "up" and data.trend != "down" %}<span class="trend flat">•</span>{% endif %}
+        </div>
+        <h2 class="value">{{ data.value }}</h2>
+        <p class="desc">{{ data.description }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>

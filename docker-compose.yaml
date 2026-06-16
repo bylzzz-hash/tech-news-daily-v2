@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:latest
+    container_name: my-mysql
+    restart: always
+    ports:
+      - "5000:3306"
+    environment:
+      # 设置 root 密码
+      MYSQL_ROOT_PASSWORD: admin123
+      # 自动创建的数据库名（可选）
+      MYSQL_DATABASE: my_database
+    volumes:
+      # 【极其重要】将容器内的数据持久化到宿主机的 ./mysql_data 目录下
+      - ./mysql_data:/var/lib/mysql
+      # （可选）如果有初始化 SQL 脚本，可以挂载到此目录，容器首次启动时会自动执行
+      # - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - tech-news-network
+
+  backend:
+    # 不再执行 build，直接使用现成的本地镜像
+    image: m_domain_processor:latest
+    container_name: m-domain-service
+    ports:
+      - "5001:8001"
+    volumes:
+      - ./m_domain_processor:/app
+      - ./hot_keywords:/app/hot_keywords
+      # 挂载宿主机存放离线 whl 包的目录到容器内
+      - ./m_domain_processor/wheels:/app/offline_wheels
+    # 覆盖默认的启动命令：先从本地目录离线安装这两个包，然后再启动原有的服务
+    command: >
+      sh -c "pip install --no-index --find-links=/app/offline_wheels pymysql cryptography && 
+             uvicorn api_server:app --host 0.0.0.0 --port 8001 --reload & 
+             python watcher.py"
+    restart: always
+    env_file:
+      - ./m_domain_processor/.env.local
+    environment:
+      # 指向外网收集器的地址
+      - OUTER_COLLECTOR_URL=http://10.131.230.210:5000
+      # 告诉外网收集器，收集完把数据发到这里来
+      - M_DOMAIN_MANUAL_API_URL=http://10.131.227.26:5001/api/upload_zip_manual
+    depends_on:
+      - db
+    networks:
+      - tech-news-network
+
+  frontend:
+    build:
+      context: ./tech-news-daily-frontend
+      dockerfile: Dockerfile
+    image: tech-news-daily-frontend:latest
+    container_name: tech-news-daily-frontend
+    ports:
+      - "5173:80"
+    restart: always
+    depends_on:
+      - backend
+    networks:
+      - tech-news-network
+
+networks:
+  tech-news-network:
+    driver: bridge
